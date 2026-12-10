@@ -146,11 +146,20 @@ If the cmdlet is unavailable, the script fails fast with a prerequisite error.
 
 ## SharePoint permissions
 
-The scanning app registration must have enough SharePoint app permissions to:
+For `Connect-PnPOnline` app-only certificate auth, grant SharePoint **Application** permission(s) to the same Entra app used by the script:
+
+- **Minimum for explicit site scans (`-SiteList` / `-SiteListPath`)**:  
+  `SharePoint -> Sites.Read.All` (Application)
+- **Required for full tenant discovery (`Get-PnPTenantSite`)**:  
+  `SharePoint -> Sites.FullControl.All` (Application)
+
+Then grant **admin consent** for the selected permission(s).
+
+These permissions are what enable the script to:
 
 - Connect to each target site/web
 - Read lists, fields, and list items
-- Enumerate tenant sites (only when full-tenant discovery is used)
+- Enumerate tenant sites when no explicit site list is provided
 
 If tenant-wide site enumeration permissions are not available, provide explicit URLs with `-SiteList` or `-SiteListPath`.
 
